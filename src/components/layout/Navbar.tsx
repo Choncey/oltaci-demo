@@ -5,6 +5,7 @@ import { Button } from '../ui/Button';
 import CartDrawer from '../cart/CartDrawer';
 import { getCategories } from '@/lib/api';
 import UserMenu from './UserMenu';
+import MobileNav from './MobileNav';
 
 export const Navbar = async () => {
     const categories = await getCategories();
@@ -13,9 +14,7 @@ export const Navbar = async () => {
         <header className={styles.header}>
             <div className={`container ${styles.navContainer}`}>
                 <div className={styles.left}>
-                    <button className={styles.mobileMenu}>
-                        <Menu size={24} />
-                    </button>
+                    <MobileNav categories={categories} />
                     <Link href="/" className={styles.logo}>
                         Olta<span style={{ color: 'var(--accent-color)' }}>cı</span>
                     </Link>

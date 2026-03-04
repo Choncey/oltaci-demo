@@ -27,52 +27,27 @@
     font-weight: 800;
     letter-spacing: -0.05em;
     color: #ffffff !important;
+    text-decoration: none;
 }
 
 .logo span {
     color: var(--accent-color) !important;
 }
 
-.desktopNav {
-    display: none;
-    gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-    .desktopNav {
-        display: flex;
-    }
-
-    .mobileMenu {
-        display: none;
-    }
-}
-
-.desktopNav a {
-    font-weight: 500;
-    font-size: 0.95rem;
-    color: #ffffff !important;
-    opacity: 0.85;
-    transition: all var(--transition-fast);
-}
-
-.desktopNav a:hover {
-    color: var(--accent-color) !important;
-    opacity: 1;
-}
-
+/* Right Section & Actions */
 .right {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 1.5rem;
 }
 
 .search {
     position: relative;
     display: none;
+    /* Mobile'da gizle veya hamburger menü içine al */
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
     .search {
         display: block;
     }
@@ -80,62 +55,173 @@
 
 .searchIcon {
     position: absolute;
-    left: 0.75rem;
+    left: 12px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-secondary);
+    pointer-events: none;
 }
 
 .searchInput {
-    padding: 0.5rem 1rem 0.5rem 2.5rem;
-    border-radius: var(--radius-full);
+    background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
-    background-color: var(--bg-primary);
-    outline: none;
-    font-family: inherit;
-    color: var(--text-primary);
-    transition: all var(--transition-fast);
-    width: 200px;
+    border-radius: var(--radius-full);
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    color: white;
+    font-size: 0.875rem;
+    width: 240px;
+    transition: all 0.2s ease;
 }
 
 .searchInput:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.1);
     border-color: var(--accent-color);
-    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
-    width: 250px;
+    width: 280px;
 }
 
 .actions {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1rem;
 }
 
-.iconBtn {
-    padding: 0 0.5rem;
-    color: #ffffff !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition-fast);
-}
-
-.iconBtn:hover {
-    color: var(--accent-color) !important;
-}
-
-/* UserMenu içindeki yazıların mobil uyumu */
-.desktopNavText {
+/* Desktop Nav */
+.desktopNav {
     display: none;
+    gap: 1.5rem;
 }
 
-@media (min-width: 1024px) {
-    .desktopNavText {
-        display: inline;
-        font-size: 0.85rem;
-        font-weight: 500;
+.desktopNav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    transition: color 0.2s ease;
+}
+
+.desktopNav a:hover {
+    color: white;
+}
+
+@media (min-width: 768px) {
+    .desktopNav {
+        display: flex;
     }
 }
 
+/* Mobile Nav Styles */
+.mobileMenu {
+    background: none;
+    border: none;
+    color: white;
+    padding: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .mobileMenu {
+        display: none;
+    }
+}
+
+.mobileBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+}
+
+.mobileSidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100%;
+    background-color: #1d1d1b;
+    z-index: 101;
+    transition: left 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.mobileSidebarOpen {
+    left: 0;
+}
+
+.mobileSidebarHeader {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.closeBtn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.mobileNavLinks {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.mobileNavTitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+}
+
+.mobileNavLink {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+    color: white;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.mobileNavLink:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--accent-color);
+}
+
+.mobileNavDivider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 1rem 0;
+}
+
+.mobileSidebarFooter {
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Cart & Badge */
 .cartWrapper {
     position: relative;
     display: flex;
